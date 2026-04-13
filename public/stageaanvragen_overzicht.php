@@ -43,17 +43,21 @@ $aanvragen = $stageaanvraag->ophalenAlle();
 
     <?php foreach ($aanvragen as $aanvraag): ?>
         <tr>
-            <td><?= $aanvraag['aanvraag_id'] ?></td>
-            <td><?= $aanvraag['voornaam'] . ' ' . $aanvraag['achternaam'] ?></td>
-            <td><?= $aanvraag['bedrijfsnaam'] ?></td>
-            <td><?= $aanvraag['startdatum'] ?></td>
-            <td><?= $aanvraag['einddatum'] ?></td>
-            <td><?= $aanvraag['status'] ?></td>
+            <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
+            <td><?= htmlspecialchars($aanvraag['voornaam'] . ' ' . $aanvraag['achternaam']) ?></td>
+            <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
+            <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
+            <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
+            <td><?= htmlspecialchars($aanvraag['status']) ?></td>
             <td>
                 <?php if ($aanvraag['status'] === 'ingediend'): ?>
                     <a href="stageaanvraag_beoordelen.php?id=<?= $aanvraag['aanvraag_id'] ?>&status=goedgekeurd">Goedkeuren</a>
                     |
                     <a href="stageaanvraag_beoordelen.php?id=<?= $aanvraag['aanvraag_id'] ?>&status=afgewezen">Afwijzen</a>
+
+                <?php elseif ($aanvraag['status'] === 'goedgekeurd'): ?>
+                    <a href="stage_maken.php?id=<?= $aanvraag['aanvraag_id'] ?>">Stage maken</a>
+
                 <?php else: ?>
                     Klaar
                 <?php endif; ?>
