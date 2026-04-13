@@ -22,7 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($_SESSION['rol'] === 'student') {
                 header('Location: dashboard_student.php');
                 exit;
-            } else {
+            }
+
+            if ($_SESSION['rol'] === 'stagecoordinator' || $_SESSION['rol'] === 'stagedocent') {
                 header('Location: dashboard_medewerker.php');
                 exit;
             }
@@ -37,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <title>Login - StageFlow</title>
+    <title>Login</title>
 </head>
 <body>
     <h1>Login</h1>
@@ -54,7 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="password" name="wachtwoord" required><br><br>
 
         <button type="submit">Inloggen</button>
-        <p>Nog geen account? <a href="register.php">Registreer hier</a></p>
     </form>
+
+    <p><a href="register.php">Registreren als student</a></p>
 </body>
 </html>
