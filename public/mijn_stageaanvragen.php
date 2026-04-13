@@ -38,38 +38,57 @@ $aanvragen = $stageaanvraag->ophalenVanStudent($_SESSION['user_id']);
             <th>Acties</th>
             <th>Docent</th>
             <th>Praktijkbegeleider</th>
-            <th>POK status</th>
+            <th>POK</th>
         </tr>
 
         <?php foreach ($aanvragen as $aanvraag): ?>
             <tr>
-    <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
-    <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
-    <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
-    <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
-    <td><?= htmlspecialchars($aanvraag['aantal_uren']) ?></td>
-    <td><?= htmlspecialchars($aanvraag['status']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['aantal_uren']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['status']) ?></td>
 
-    <td>
-        <?= htmlspecialchars(
-            ($aanvraag['docent_voornaam'] ?? '') . ' ' . ($aanvraag['docent_achternaam'] ?? '')
-        ) ?>
-    </td>
+                <!-- ACTIES -->
+                <td>
+                    <?php if (in_array($aanvraag['status'], ['ingediend', 'gecontroleerd'])): ?>
+                        <a href="stageaanvraag_bewerken.php?id=<?= $aanvraag['aanvraag_id'] ?>">Wijzigen</a>
+                        |
+                        <a href="stageaanvraag_intrekken.php?id=<?= $aanvraag['aanvraag_id'] ?>" onclick="return confirm('Weet je zeker dat je deze aanvraag wilt intrekken?');">Intrekken</a>
+                    <?php else: ?>
+                        Niet mogelijk
+                    <?php endif; ?>
+                </td>
 
-    <td><?= htmlspecialchars($aanvraag['begeleider_naam'] ?? 'Nog niet gekoppeld') ?></td>
+                <!-- DOCENT -->
+                <td>
+                    <?= htmlspecialchars(
+                        ($aanvraag['docent_voornaam'] ?? '') . ' ' . ($aanvraag['docent_achternaam'] ?? '')
+                    ) ?>
+                </td>
 
-    <td><?= htmlspecialchars($aanvraag['pok_status'] ?? 'Geen POK') ?></td>
+                <!-- BEGELEIDER -->
+                <td><?= htmlspecialchars($aanvraag['begeleider_naam'] ?? 'Nog niet gekoppeld') ?></td>
 
-    <td>
-        <?php if (in_array($aanvraag['status'], ['ingediend', 'gecontroleerd'])): ?>
-            <a href="stageaanvraag_bewerken.php?id=<?= $aanvraag['aanvraag_id'] ?>">Wijzigen</a>
-            |
-            <a href="stageaanvraag_intrekken.php?id=<?= $aanvraag['aanvraag_id'] ?>" onclick="return confirm('Weet je zeker dat je deze aanvraag wilt intrekken?');">Intrekken</a>
-        <?php else: ?>
-            Niet mogelijk
-        <?php endif; ?>
-    </td>
-</tr>
+                <!-- POK -->
+                <td>
+                    <?= htmlspecialchars($aanvraag['pok_status'] ?? 'Geen POK') ?><br>
+
+                    <?php if (!empty($aanvraag['pok_id'])): ?>
+                        Student: <?= $aanvraag['ondertekend_student'] ? '✔️' : '❌' ?><br>
+                        Docent: <?= $aanvraag['ondertekend_stagedocent'] ? '✔️' : '❌' ?><br>
+                        Bedrijf: <?= $aanvraag['ondertekend_bedrijfseigenaar'] ? '✔️' : '❌' ?><br>
+
+                        <?php if ($aanvraag['pok_status'] !== 'definitief'): ?>
+                            <a href="pok_ondertekenen.php?id=<?= $aanvraag['pok_id'] ?>">
+                                Ondertekenen
+                            </a>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </td>
+
+            </tr>
         <?php endforeach; ?>
     </table>
 

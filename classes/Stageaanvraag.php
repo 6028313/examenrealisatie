@@ -39,7 +39,11 @@ class Stageaanvraag
                     m.voornaam AS docent_voornaam,
                     m.achternaam AS docent_achternaam,
                     cp.naam AS begeleider_naam,
-                    p.status AS pok_status
+                    p.pok_id,
+                    p.status AS pok_status,
+                    p.ondertekend_student,
+                    p.ondertekend_stagedocent,
+                    p.ondertekend_bedrijfseigenaar
                 FROM stageaanvraag sa
                 INNER JOIN bedrijf b ON sa.bedrijf_id = b.bedrijf_id
                 LEFT JOIN stage st ON sa.aanvraag_id = st.aanvraag_id
