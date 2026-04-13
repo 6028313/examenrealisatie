@@ -42,4 +42,16 @@ class Stageaanvraag
 
         return $stmt->fetchAll();
     }
+
+    public function ophalenAlle()
+{
+    $sql = "SELECT sa.*, s.voornaam, s.achternaam, b.bedrijfsnaam
+            FROM stageaanvraag sa
+            INNER JOIN student s ON sa.student_id = s.student_id
+            INNER JOIN bedrijf b ON sa.bedrijf_id = b.bedrijf_id
+            ORDER BY sa.aanvraag_datum DESC";
+
+    $stmt = $this->pdo->query($sql);
+    return $stmt->fetchAll();
+}
 }
