@@ -54,4 +54,22 @@ class Stageaanvraag
     $stmt = $this->pdo->query($sql);
     return $stmt->fetchAll();
 }
+
+// Wijzigt de status van een stageaanvraag en slaat controlegegevens op
+public function wijzigStatus($aanvraagId, $status, $medewerkerId)
+{
+    $sql = "UPDATE stageaanvraag
+            SET status = :status,
+                gecontroleerd_door_medewerker_id = :medewerker_id,
+                controle_datum = CURDATE()
+            WHERE aanvraag_id = :aanvraag_id";
+
+    $stmt = $this->pdo->prepare($sql);
+
+    return $stmt->execute([
+        ':status' => $status,
+        ':medewerker_id' => $medewerkerId,
+        ':aanvraag_id' => $aanvraagId
+    ]);
+}
 }
