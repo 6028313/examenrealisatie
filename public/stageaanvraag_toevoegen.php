@@ -15,6 +15,9 @@ $database = new Database();
 $pdo = $database->connect();
 $stageaanvraag = new Stageaanvraag($pdo);
 
+$stmt = $pdo->query("SELECT bedrijf_id, bedrijfsnaam FROM bedrijf");
+$bedrijven = $stmt->fetchAll();
+
 $fout = '';
 $succes = '';
 
@@ -67,8 +70,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post">
-        <label>Bedrijf ID</label><br>
-        <input type="number" name="bedrijf_id" required><br><br>
+        <label>Bedrijf</label><br>
+        <select name="bedrijf_id" required>
+            <option value="">-- Kies een bedrijf --</option>
+            <?php foreach ($bedrijven as $bedrijf): ?>
+                <option value="<?= $bedrijf['bedrijf_id'] ?>">
+                    <?= htmlspecialchars($bedrijf['bedrijfsnaam']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select><br><br>
 
         <label>Startdatum</label><br>
         <input type="date" name="startdatum" required><br><br>
