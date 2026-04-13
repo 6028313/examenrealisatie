@@ -2,14 +2,14 @@
 
 class Auth
 {
-    private PDO $pdo;
+    private $pdo;
 
-    public function __construct(PDO $pdo)
+    public function __construct($pdo)
     {
         $this->pdo = $pdo;
     }
 
-    public function login(string $email, string $wachtwoord): bool
+    public function login($email, $wachtwoord)
     {
         $sqlStudent = "SELECT student_id AS id, voornaam, achternaam, email, wachtwoord, 'student' AS rol
                        FROM student
@@ -46,7 +46,7 @@ class Auth
         return false;
     }
 
-    public function logout(): void
+    public function logout()
     {
         session_unset();
         session_destroy();
