@@ -38,6 +38,7 @@ $aanvragen = $stageaanvraag->ophalenAlle();
         <th>Startdatum</th>
         <th>Einddatum</th>
         <th>Status</th>
+        <th>Accreditatie</th>
         <th>Actie</th>
     </tr>
 
@@ -49,6 +50,18 @@ $aanvragen = $stageaanvraag->ophalenAlle();
             <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
             <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
             <td><?= htmlspecialchars($aanvraag['status']) ?></td>
+
+            <td>
+                <?= $aanvraag['geaccrediteerd'] ? 'Ja' : 'Nee' ?>
+
+                <?php if (!$aanvraag['geaccrediteerd']): ?>
+                    <br>
+                    <a href="bedrijf_accrediteren.php?id=<?= $aanvraag['bedrijf_id'] ?>">
+                        Accrediteren
+                    </a>
+                <?php endif; ?>
+            </td>
+
             <td>
                 <?php if ($aanvraag['status'] === 'ingediend'): ?>
                     <a href="stageaanvraag_beoordelen.php?id=<?= $aanvraag['aanvraag_id'] ?>&status=goedgekeurd">Goedkeuren</a>
