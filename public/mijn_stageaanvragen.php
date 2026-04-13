@@ -1,0 +1,55 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../classes/Database.php';
+require_once __DIR__ . '/../classes/Stageaanvraag.php';
+require_once __DIR__ . '/../includes/auth_check.php';
+
+if ($_SESSION['rol'] !== 'student') {
+    header('Location: login.php');
+    exit;
+}
+
+$database = new Database();
+$pdo = $database->connect();
+$stageaanvraag = new Stageaanvraag($pdo);
+
+$aanvragen = $stageaanvraag->ophalenVanStudent($_SESSION['user_id']);
+?>
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Mijn stageaanvragen</title>
+</head>
+<body>
+    <h1>Mijn stageaanvragen</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Bedrijf</th>
+            <th>Startdatum</th>
+            <th>Einddatum</th>
+            <th>Uren</th>
+            <th>Status</th>
+        </tr>
+
+        <?php foreach ($aanvragen as $aanvraag): ?>
+            <tr>
+                <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['aantal_uren']) ?></td>
+                <td><?= htmlspecialchars($aanvraag['status']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+
+    <br>
+    <a href="dashboard_student.php">Terug naar dashboard</a>
+</body>
+</html>
