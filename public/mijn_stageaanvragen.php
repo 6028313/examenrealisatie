@@ -35,17 +35,41 @@ $aanvragen = $stageaanvraag->ophalenVanStudent($_SESSION['user_id']);
             <th>Einddatum</th>
             <th>Uren</th>
             <th>Status</th>
+            <th>Acties</th>
+            <th>Docent</th>
+            <th>Praktijkbegeleider</th>
+            <th>POK status</th>
         </tr>
 
         <?php foreach ($aanvragen as $aanvraag): ?>
             <tr>
-                <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
-                <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
-                <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
-                <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
-                <td><?= htmlspecialchars($aanvraag['aantal_uren']) ?></td>
-                <td><?= htmlspecialchars($aanvraag['status']) ?></td>
-            </tr>
+    <td><?= htmlspecialchars($aanvraag['aanvraag_id']) ?></td>
+    <td><?= htmlspecialchars($aanvraag['bedrijfsnaam']) ?></td>
+    <td><?= htmlspecialchars($aanvraag['startdatum']) ?></td>
+    <td><?= htmlspecialchars($aanvraag['einddatum']) ?></td>
+    <td><?= htmlspecialchars($aanvraag['aantal_uren']) ?></td>
+    <td><?= htmlspecialchars($aanvraag['status']) ?></td>
+
+    <td>
+        <?= htmlspecialchars(
+            ($aanvraag['docent_voornaam'] ?? '') . ' ' . ($aanvraag['docent_achternaam'] ?? '')
+        ) ?>
+    </td>
+
+    <td><?= htmlspecialchars($aanvraag['begeleider_naam'] ?? 'Nog niet gekoppeld') ?></td>
+
+    <td><?= htmlspecialchars($aanvraag['pok_status'] ?? 'Geen POK') ?></td>
+
+    <td>
+        <?php if (in_array($aanvraag['status'], ['ingediend', 'gecontroleerd'])): ?>
+            <a href="stageaanvraag_bewerken.php?id=<?= $aanvraag['aanvraag_id'] ?>">Wijzigen</a>
+            |
+            <a href="stageaanvraag_intrekken.php?id=<?= $aanvraag['aanvraag_id'] ?>" onclick="return confirm('Weet je zeker dat je deze aanvraag wilt intrekken?');">Intrekken</a>
+        <?php else: ?>
+            Niet mogelijk
+        <?php endif; ?>
+    </td>
+</tr>
         <?php endforeach; ?>
     </table>
 
