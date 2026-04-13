@@ -2,13 +2,13 @@
 
 class Database {
 
-    private string $host = root;
-    private string $dbname = stageflow;
-    private string $username = ;
-    private string $password = ;
-    private ?PDO $connection = null;
+    private $host = '127.0.0.1';
+    private $dbname = 'stageflow';
+    private $username = 'root';
+    private $password = '';
+    private $connection = null;
 
-    public function connect(): PDO {
+    public function connect() {
         if ($this->connection === null) {
             try {
                 $dsn = "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4";
