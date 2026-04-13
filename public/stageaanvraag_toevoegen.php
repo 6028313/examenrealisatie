@@ -101,4 +101,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <br>
     <a href="dashboard_student.php">Terug naar dashboard</a>
 </body>
-</html>
+</html> 
