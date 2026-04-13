@@ -72,4 +72,18 @@ public function wijzigStatus($aanvraagId, $status, $medewerkerId)
         ':aanvraag_id' => $aanvraagId
     ]);
 }
+
+// Haalt één stageaanvraag op inclusief basisgegevens
+public function ophalenOpId($aanvraagId)
+{
+    $sql = "SELECT *
+            FROM stageaanvraag
+            WHERE aanvraag_id = :aanvraag_id
+            LIMIT 1";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([':aanvraag_id' => $aanvraagId]);
+
+    return $stmt->fetch();
+}
 }
