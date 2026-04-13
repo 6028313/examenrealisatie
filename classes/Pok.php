@@ -44,44 +44,49 @@ class Pok
         return $stmt->fetch();
     }
 
+    // Ondertekent de POK op basis van de rol
     public function ondertekenen($pokId, $rol)
-{
-    $kolom = '';
+    {
+        $kolom = '';
 
-    if ($rol === 'student') {
-        $kolom = 'ondertekend_student';
-    } elseif ($rol === 'stagedocent') {
-        $kolom = 'ondertekend_stagedocent';
-    } elseif ($rol === 'bedrijfseigenaar') {
-        $kolom = 'ondertekend_bedrijfseigenaar';
-    }
+        if ($rol === 'student') {
+            $kolom = 'ondertekend_student';
+        } elseif ($rol === 'stagedocent') {
+            $kolom = 'ondertekend_stagedocent';
+        } elseif ($rol === 'bedrijfseigenaar') {
+            $kolom = 'ondertekend_bedrijfseigenaar';
+        }
 
-    if (!$kolom) {
-        return false;
-    }
+        if (!$kolom) {
+            return false;
+        }
 
-    $sql = "UPDATE pok SET $kolom = 1 WHERE pok_id = :pok_id";
-    $stmt = $this->pdo->prepare($sql);
-    $stmt->execute([':pok_id' => $pokId]);
-
-    // check of alles ondertekend is
-    $checkSql = "SELECT ondertekend_student, ondertekend_stagedocent, ondertekend_bedrijfseigenaar
-                 FROM pok WHERE pok_id = :pok_id";
-    $stmt = $this->pdo->prepare($checkSql);
-    $stmt->execute([':pok_id' => $pokId]);
-
-    $pok = $stmt->fetch();
-
-    if (
-        $pok['ondertekend_student'] &&
-        $pok['ondertekend_stagedocent'] &&
-        $pok['ondertekend_bedrijfseigenaar']
-    ) {
-        $updateStatus = "UPDATE pok SET status = 'definitief' WHERE pok_id = :pok_id";
-        $stmt = $this->pdo->prepare($updateStatus);
+        $sql = "UPDATE pok SET $kolom = 1 WHERE pok_id = :pok_id";
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':pok_id' => $pokId]);
-    }
 
-    return true;
-}
+        // Controleer of alle partijen hebben ondertekend
+        $checkSql = "SELECT 
+                        ondertekend_student, 
+                        ondertekend_stagedocent, 
+                        ondertekend_bedrijfseigenaar
+                     FROM pok
+                     WHERE pok_id = :pok_id";
+        $stmt = $this->pdo->prepare($checkSql);
+        $stmt->execute([':pok_id' => $pokId]);
+
+        $pok = $stmt->fetch();
+
+        if (
+            $pok['ondertekend_student'] &&
+            $pok['ondertekend_stagedocent'] &&
+            $pok['ondertekend_bedrijfseigenaar']
+        ) {
+            $updateStatus = "UPDATE pok SET status = 'definitief' WHERE pok_id = :pok_id";
+            $stmt = $this->pdo->prepare($updateStatus);
+            $stmt->execute([':pok_id' => $pokId]);
+        }
+
+        return true;
+    }
 }
